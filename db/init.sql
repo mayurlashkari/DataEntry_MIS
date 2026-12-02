@@ -86,6 +86,106 @@ BEGIN
   END IF;
 END $$;
 
+-- ADMIN DBS 1 report.
+-- (date, user_name, file) is the primary key; id is an auto-generated unique number.
+CREATE TABLE IF NOT EXISTS admin_dbs_1_report (
+  id           INT          GENERATED ALWAYS AS IDENTITY,
+  lot          VARCHAR(50),
+  box          VARCHAR(50),
+  file         VARCHAR(255) NOT NULL,
+  status       VARCHAR(50),
+  images       INT          DEFAULT 0,
+  user_name    VARCHAR(50)  NOT NULL,
+  center_code  VARCHAR(30),
+  ip           VARCHAR(45),
+  date         DATE         NOT NULL DEFAULT CURRENT_DATE,
+  CONSTRAINT pk_admin_dbs_1_report    PRIMARY KEY (date, user_name, file),
+  CONSTRAINT uq_admin_dbs_1_report_id UNIQUE (id)
+);
+
+-- ADMIN DBS 2 report.
+-- (date, user_name, file) is the primary key; id is an auto-generated unique number.
+CREATE TABLE IF NOT EXISTS admin_dbs_2_report (
+  id           INT          GENERATED ALWAYS AS IDENTITY,
+  lot          VARCHAR(50),
+  box          VARCHAR(50),
+  file         VARCHAR(255) NOT NULL,
+  status       VARCHAR(50),
+  images       INT          DEFAULT 0,
+  user_name    VARCHAR(50)  NOT NULL,
+  center_code  VARCHAR(30),
+  ip           VARCHAR(45),
+  date         DATE         NOT NULL DEFAULT CURRENT_DATE,
+  CONSTRAINT pk_admin_dbs_2_report    PRIMARY KEY (date, user_name, file),
+  CONSTRAINT uq_admin_dbs_2_report_id UNIQUE (id)
+);
+
+-- ADMIN QA 1 report.
+-- (file, cbslqa_user, date) is the primary key; id is an auto-generated unique number.
+CREATE TABLE IF NOT EXISTS admin_qa_1_report (
+  id              INT          GENERATED ALWAYS AS IDENTITY,
+  lot             VARCHAR(50),
+  box             VARCHAR(50),
+  file            VARCHAR(255) NOT NULL,
+  current_status  VARCHAR(50),
+  cbslqa_images   INT          DEFAULT 0,
+  cbslqa_user     VARCHAR(50)  NOT NULL,
+  cbsl_qa_ip      VARCHAR(45),
+  center_code     VARCHAR(30),
+  date            DATE         NOT NULL DEFAULT CURRENT_DATE,
+  CONSTRAINT pk_admin_qa_1_report    PRIMARY KEY (file, cbslqa_user, date),
+  CONSTRAINT uq_admin_qa_1_report_id UNIQUE (id)
+);
+
+-- ADMIN QA 2 report.
+-- (file, cbslqa_user, date) is the primary key; id is an auto-generated unique number.
+CREATE TABLE IF NOT EXISTS admin_qa_2_report (
+  id              INT          GENERATED ALWAYS AS IDENTITY,
+  lot             VARCHAR(50),
+  box             VARCHAR(50),
+  file            VARCHAR(255) NOT NULL,
+  current_status  VARCHAR(50),
+  cbslqa_images   INT          DEFAULT 0,
+  cbslqa_user     VARCHAR(50)  NOT NULL,
+  cbsl_qa_ip      VARCHAR(45),
+  center_code     VARCHAR(30),
+  date            DATE         NOT NULL DEFAULT CURRENT_DATE,
+  CONSTRAINT pk_admin_qa_2_report    PRIMARY KEY (file, cbslqa_user, date),
+  CONSTRAINT uq_admin_qa_2_report_id UNIQUE (id)
+);
+
+-- OPT entry report (Namantaran).
+-- (user_name, date) is the primary key; id is an auto-generated unique number.
+CREATE TABLE IF NOT EXISTS opt_entry_report_namantaran (
+  id              INT          GENERATED ALWAYS AS IDENTITY,
+  location_name   VARCHAR(150),
+  date            DATE         NOT NULL DEFAULT CURRENT_DATE,
+  indexing_type   VARCHAR(50),
+  user_name       VARCHAR(50)  NOT NULL,
+  mutation_count  INT          DEFAULT 0,
+  total_pages     INT          DEFAULT 0,
+  owner_count     INT          DEFAULT 0,
+  center_code     VARCHAR(30),
+  CONSTRAINT pk_opt_entry_report_namantaran    PRIMARY KEY (user_name, date),
+  CONSTRAINT uq_opt_entry_report_namantaran_id UNIQUE (id)
+);
+
+-- OPT entry report (Khasra).
+-- (date, user_name) is the primary key; id is an auto-generated unique number.
+CREATE TABLE IF NOT EXISTS opt_entry_report_khasra (
+  id              INT          GENERATED ALWAYS AS IDENTITY,
+  location_name   VARCHAR(150),
+  date            DATE         NOT NULL DEFAULT CURRENT_DATE,
+  indexing_type   VARCHAR(50),
+  user_name       VARCHAR(50)  NOT NULL,
+  khasra_count    INT          DEFAULT 0,
+  total_pages     INT          DEFAULT 0,
+  owner_count     INT          DEFAULT 0,
+  center_code     VARCHAR(30),
+  CONSTRAINT pk_opt_entry_report_khasra    PRIMARY KEY (date, user_name),
+  CONSTRAINT uq_opt_entry_report_khasra_id UNIQUE (id)
+);
+
 
 -- ---------------------------------------------------------------------
 -- Master data

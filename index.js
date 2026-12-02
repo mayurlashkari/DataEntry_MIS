@@ -7,11 +7,23 @@ const initDb = require('./db/initDb');
 const centerOpt = require('./modules/center_opt');
 const masterData = require('./modules/master_data');
 const employeeOpt = require('./modules/employee_opt');
+const uploadCsv = require('./modules/upload_csv');
+const reportData = require('./modules/report_data');
+const optEntryKhasra = require('./modules/opt_entry_khasra');
+const optEntryNamantaran = require('./modules/opt_entry_namantaran');
+const deleteReport = require('./modules/delete_report');
+const optEntrySummary = require('./modules/opt_entry_summary');
 const _app_Port = 5025;
 
 app.use('/centers', centerOpt.router);
 app.use('/master', masterData.router);
 app.use('/employees', employeeOpt.router);
+app.use('/upload', uploadCsv.router);
+app.use('/reports', reportData.router);
+app.use('/opt-entry/khasra', optEntryKhasra.router);
+app.use('/opt-entry/namantaran', optEntryNamantaran.router);
+app.use('/opt-entry/summary', optEntrySummary.router);
+app.use('/delete-report', deleteReport.router);
 
 app.get('/users', async (req, res) => {
   try {

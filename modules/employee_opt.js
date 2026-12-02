@@ -83,9 +83,10 @@ function userNameKey(value) {
  */
 async function addEmployee(data = {}) {
   const userName = userNameKey(data.user_name);
-  if (!/^[a-z0-9._-]+$/.test(userName)) {
+  
+  /*if (!/^[a-z0-9._-]+$/.test(userName)) {
     throw new EmployeeError(400, 'user_name may only contain letters, numbers, dot, underscore and hyphen');
-  }
+  }*/
 
   const mobile = optional(data.mobile_number, 'mobile_number', 15);
   if (mobile && !/^\+?\d{10,14}$/.test(mobile)) {
